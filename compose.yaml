@@ -1,0 +1,16 @@
+services:
+  post-db:
+    image: postgres:17
+    container_name: post-service-db
+    environment:
+      POSTGRES_DB: community_posts
+      POSTGRES_USER: community_user
+
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5434:5432"
+    volumes:
+      - post_service_data:/var/lib/postgresql/data
+
+volumes:
+  post_service_data:
